@@ -7,7 +7,7 @@ A terminal player for [Bandcamp Discover](https://bandcamp.com/discover/) that s
 ## Features
 
 - Browse Discover by genre/tag, sort (best-selling, new, surprise me), release time and location
-- Stream full albums (128 kbps MP3) in about 30 MB of memory
+- Stream full albums (128 kbps MP3) with a small memory footprint
 - Search artists, albums and tracks; browse an artist's discography
 - Album info, credits, artist bio and tracklist; play from any track
 - Queue releases or single tracks across albums
@@ -58,7 +58,7 @@ NO_COLOR=1 bandcamp-tui                      # no colours
 | `e` / `E` | queue release (or track, in the tracklist) / play next |
 | `u` | queue: `⏎` play, `d` remove, `K J` move, `c` clear |
 | `a` | toggle autoplay |
-| `v` | listening view: large cover, playback only |
+| `v` | listening view: large cover and playback controls (`i` info, `u` queue) |
 | `i` | album about / credits / artist bio |
 | `P` | under 100 columns: show the album under the list |
 | `C` | hide / show the cover |
@@ -92,7 +92,7 @@ density = "auto"          # "auto", "compact" or "comfortable"
 
 ### Density
 
-On a short terminal the chrome (borders, player bar, footer) takes a third of the screen. `auto` shrinks the player bar to one line under 30 rows. `compact` does that always, and also drops the pane borders and the list's column header. Below 100 columns only one pane shows at a time (`tab` switches); the list then describes the selected release on its last row. `comfortable` never compacts. `D` switches between them; the choice is remembered and wins over `config.toml` from then on.
+On a short terminal the chrome (borders, player bar, footer) takes a third of the screen. `auto` shrinks the player bar to one line under 30 rows. `compact` does that always, and also drops the pane borders and the list's column header. Under 16 rows (any density but `comfortable`) the bar goes and the header shows the playing track instead. Below 100 columns only one pane shows at a time (`tab` switches); the list then describes the selected release on its last row. `comfortable` never compacts the bar. `D` switches between them; the choice is remembered and wins over `config.toml` from then on.
 
 ### Colours
 
