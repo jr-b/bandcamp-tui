@@ -16,6 +16,8 @@
 //! Without network (or when Bandcamp answers 5xx) the tests print a notice and pass, so offline
 //! development and flaky CI don't turn red. Set `BANDCAMP_CONTRACT_STRICT=1` to fail instead.
 
+use std::io::Write as _;
+
 use bandcamp_tui::bandcamp::{
     Album, BandcampClient, DiscoverItem, DiscoverQuery, Error, SearchResult, Slice,
 };
@@ -45,13 +47,9 @@ fn unreachable_or_panic<T>(what: &str, e: &Error, strict: bool) -> Option<T> {
         bandcamp_tui::format::error_chain(e)
     );
     assert!(!strict, "{msg}");
-    #[expect(
-        clippy::print_stderr,
-        reason = "the only way to tell the developer a test skipped"
-    )]
-    {
-        eprintln!("SKIPPED: {msg}");
-    }
+    // Not `eprintln!`: whether clippy's `print_stderr` fires in a test helper depends on the
+    // toolchain, which would make an `#[expect]` unfulfilled on some of them.
+    drop(writeln!(std::io::stderr(), "SKIPPED: {msg}"));
     None
 }
 
