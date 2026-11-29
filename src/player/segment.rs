@@ -138,7 +138,7 @@ impl Iterator for Segment {
         if self.channel == 0 {
             self.start_frame()?;
         }
-        self.channel = (self.channel + 1) % self.channels.get();
+        self.channel = (self.channel + 1) % self.channels;
         if self.frame_is_silence {
             Some(0.0)
         } else {
