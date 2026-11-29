@@ -1,11 +1,14 @@
 # Run `make` to list targets. Pass extra arguments with ARGS, e.g. `make run ARGS="--help"`.
 
-.PHONY: help ci fmt fmt-check clippy test test-live deny run play
+# Same as the CI workflow: warnings are errors.
+export RUSTFLAGS := -D warnings
+
+.PHONY: help ci fmt fmt-check clippy test test-live msrv deny run play
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
 
-ci: fmt-check clippy test deny ## Run every check CI runs
+ci: fmt-check clippy test msrv deny ## Run every check CI runs (update with `rustup update stable` if it differs)
 
 fmt: ## Format code
 	cargo fmt --all
@@ -18,6 +21,9 @@ clippy: ## Lint
 
 test: ## Run tests
 	cargo test --all-targets --locked
+
+msrv: ## Check it builds on the minimum supported Rust (1.91)
+	cargo +1.91 check --all-targets --locked
 
 test-live: ## Smoke tests against the real bandcamp.com (needs network)
 	cargo test --test live -- --ignored

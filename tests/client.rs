@@ -1,10 +1,5 @@
 //! `BandcampClient` against a mock server: request shape, pagination and error handling.
 
-#![expect(
-    clippy::unwrap_used,
-    reason = "helpers outside #[test] fail loudly on purpose"
-)]
-
 use bandcamp_tui::bandcamp::{
     BandId, BandcampClient, DiscoverQuery, Error, ItemId, Slice, TralbumKind,
 };
