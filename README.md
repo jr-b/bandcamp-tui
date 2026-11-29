@@ -140,4 +140,4 @@ Developed with substantial help from [Claude Code](https://claude.com/claude-cod
 
 ## License
 
-[CC BY-NC 4.0](LICENSE): use, share and adapt with credit, not for commercial purposes. Contributions are licensed under the same terms unless stated otherwise.
+[GPL-3.0](LICENSE): use, share and modify freely, including commercially, as long as derivative works are also released under the GPL with source. Contributions are licensed under the same terms unless stated otherwise.

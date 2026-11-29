@@ -22,8 +22,8 @@ allow = [
     "MPL-2.0",
     "CDLA-Permissive-2.0",
 ]
-# This crate itself is non-commercial; dependencies must still be permissive.
-exceptions = [{ allow = ["CC-BY-NC-4.0"], crate = "bandcamp-tui" }]
+# This crate itself is GPL-3.0; dependencies must still be permissive.
+exceptions = [{ allow = ["GPL-3.0-only"], crate = "bandcamp-tui" }]
 
 [bans]
 multiple-versions = "warn"

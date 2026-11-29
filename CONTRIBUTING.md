@@ -33,4 +33,4 @@ AI tools are fine to use. Please be open about it:
 ## License
 
 By contributing, you agree that your contributions are licensed under the project's
-[CC BY-NC 4.0](LICENSE) license.
+[GPL-3.0](LICENSE) license.
