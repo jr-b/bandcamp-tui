@@ -36,3 +36,6 @@ run: ## Run the app
 
 play: ## Stream the first playable Discover album through the speakers (no UI)
 	cargo run --release --example play_album -- $(ARGS)
+
+install:
+	cargo install --path .
