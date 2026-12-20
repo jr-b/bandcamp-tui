@@ -9,6 +9,7 @@
 //! [`PlayerHandle`] is the only public entry point. Commands are fire-and-forget; results come
 //! back as [`PlayerEvent`]s, and [`PlayerHandle::status`] gives a cheap snapshot for rendering.
 
+mod device;
 mod engine;
 mod http_source;
 mod pipeline;
@@ -186,7 +187,7 @@ impl PlayerHandle {
             .spawn(move || {
                 // The device sink isn't `Send`, so it's opened (and kept alive) on this thread.
                 let (_device, mixer) = match output {
-                    Output::DefaultDevice => match rodio::DeviceSinkBuilder::open_default_sink() {
+                    Output::DefaultDevice => match device::open_default_sink() {
                         Ok(mut sink) => {
                             sink.log_on_drop(false);
                             let mixer = sink.mixer().clone();
